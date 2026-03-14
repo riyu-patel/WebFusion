@@ -1,0 +1,21 @@
+# Install Apache
+sudo dnf install httpd -y
+sudo systemctl start httpd
+sudo systemctl enable httpd
+
+# Install MySQL
+sudo dnf install mysql-server -y
+sudo systemctl start mysqld
+
+# Install Java
+sudo dnf install java-17-openjdk -y
+
+# Install Tomcat
+cd /opt
+sudo wget https://archive.apache.org/dist/tomcat/tomcat-9/v9.0.89/bin/apache-tomcat-9.0.89.tar.gz
+sudo tar -xvzf apache-tomcat-9.0.89.tar.gz
+sudo mv apache-tomcat-9.0.89 tomcat
+
+# Start Tomcat
+cd /opt/tomcat/bin
+./startup.sh
